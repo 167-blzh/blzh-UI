@@ -1,0 +1,85 @@
+import {
+  _ as h,
+  B as t,
+  c as k,
+  o as p,
+  j as i,
+  G as l,
+  aj as d,
+  a,
+} from "./chunks/framework.CA01M1Fe.js";
+const F = JSON.parse(
+    '{"title":"blzh-card","description":"","frontmatter":{"outline":"deep"},"headers":[],"relativePath":"components/blzh-ui3/blzh-card.md","filePath":"components/blzh-ui3/blzh-card.md"}',
+  ),
+  E = { name: "components/blzh-ui3/blzh-card.md" };
+function r(o, s, c, g, y, u) {
+  const n = t("blzh-card", !0),
+    e = t("GiscusComment");
+  return (
+    p(),
+    k("div", null, [
+      s[0] ||
+        (s[0] = i(
+          "h1",
+          { id: "blzh-card", tabindex: "-1" },
+          [
+            a("blzh-card "),
+            i(
+              "a",
+              {
+                class: "header-anchor",
+                href: "#blzh-card",
+                "aria-label": 'Permalink to "blzh-card"',
+              },
+              "​",
+            ),
+          ],
+          -1,
+        )),
+      s[1] ||
+        (s[1] = i(
+          "h2",
+          { id: "基础用法", tabindex: "-1" },
+          [
+            a("基础用法 "),
+            i(
+              "a",
+              {
+                class: "header-anchor",
+                href: "#基础用法",
+                "aria-label": 'Permalink to "基础用法"',
+              },
+              "​",
+            ),
+          ],
+          -1,
+        )),
+      s[2] ||
+        (s[2] = i(
+          "p",
+          null,
+          [
+            a("使用 "),
+            i("code", null, "cardtitle"),
+            a(" 和 "),
+            i("code", null, "info"),
+            a(" 属性来定义卡片的标题和信息内容。"),
+          ],
+          -1,
+        )),
+      l(n, {
+        cardtitle: "用户信息",
+        info: [
+          { label: "姓名", value: "竹秋拾" },
+          { label: "身份证号", value: "512131452013141314" },
+          { label: "年龄", value: "20" },
+          { label: "性别", value: "男" },
+        ],
+      }),
+      s[3] || (s[3] = d("", 8)),
+      l(e),
+    ])
+  );
+}
+const b = h(E, [["render", r]]);
+export { F as __pageData, b as default };

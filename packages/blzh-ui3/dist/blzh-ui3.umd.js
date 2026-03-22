@@ -1,0 +1,1084 @@
+(function (i, e) {
+  typeof exports == "object" && typeof module < "u"
+    ? e(exports, require("vue"))
+    : typeof define == "function" && define.amd
+      ? define(["exports", "vue"], e)
+      : ((i = typeof globalThis < "u" ? globalThis : i || self),
+        e((i.blzhUI3 = {}), i.Vue));
+})(this, function (i, e) {
+  "use strict";
+  const _ = (l, n) => {
+      const t = l.__vccOpts || l;
+      for (const [o, a] of n) t[o] = a;
+      return t;
+    },
+    B = _(
+      Object.assign(
+        { name: "blzh-button" },
+        {
+          props: {
+            type: { type: String, default: "default" },
+            plain: { type: Boolean, default: !1 },
+            round: { type: Boolean, default: !1 },
+            circle: { type: Boolean, default: !1 },
+            disabled: { type: Boolean, default: !1 },
+            size: { type: String, default: "medium" },
+            loading: { type: Boolean, default: !1 },
+          },
+          emits: ["click"],
+          setup(l, { emit: n }) {
+            const t = l,
+              o = n,
+              a = () => {
+                o("click");
+              };
+            return (s, r) => (
+              e.openBlock(),
+              e.createElementBlock(
+                "button",
+                {
+                  onClick: a,
+                  class: e.normalizeClass([
+                    "blzh-button",
+                    [
+                      `blzh-button-${t.type}`,
+                      { "is-plain": t.plain },
+                      { "is-round": t.round },
+                      { "is-circle": t.circle },
+                      { "is-disabled": t.disabled },
+                      `blzh-button-${t.size}`,
+                    ],
+                  ]),
+                },
+                [
+                  e.createElementVNode("span", null, [
+                    e.renderSlot(s.$slots, "default", {}, void 0, !0),
+                  ]),
+                ],
+                2,
+              )
+            );
+          },
+        },
+      ),
+      [["__scopeId", "data-v-13895824"]],
+    );
+  B.install = (l) => {
+    l.component(B.name, B);
+  };
+  const $ = _(
+    Object.assign(
+      { name: "blzh-table" },
+      {
+        props: {
+          data: { type: Array, default: () => [] },
+          columns: { type: Array, default: () => [] },
+          width: { type: String, default: "600px" },
+          stript: { type: Boolean, default: !1 },
+        },
+        setup(l) {
+          const n = l,
+            t = e.ref([]);
+          ((t.value = n.columns.map((a) => a.value)),
+            e.watch(
+              () => n.columns,
+              () => {
+                t.value = n.columns.map((a) => a.value);
+              },
+            ));
+          const o = e.ref(null);
+          return (
+            e.onMounted(() => {
+              ((o.value.style.width = n.width),
+                (o.value.style.height = n.height));
+            }),
+            (a, s) => (
+              e.openBlock(),
+              e.createElementBlock(
+                "table",
+                { class: "blzh-table", ref_key: "tableRef", ref: o },
+                [
+                  e.createElementVNode("thead", null, [
+                    e.createElementVNode("tr", null, [
+                      (e.openBlock(!0),
+                      e.createElementBlock(
+                        e.Fragment,
+                        null,
+                        e.renderList(
+                          l.columns,
+                          (r, u) => (
+                            e.openBlock(),
+                            e.createElementBlock("th", { key: u }, [
+                              e.createElementVNode(
+                                "span",
+                                null,
+                                e.toDisplayString(r.label || r.value),
+                                1,
+                              ),
+                            ])
+                          ),
+                        ),
+                        128,
+                      )),
+                    ]),
+                  ]),
+                  e.createElementVNode("tbody", null, [
+                    (e.openBlock(!0),
+                    e.createElementBlock(
+                      e.Fragment,
+                      null,
+                      e.renderList(
+                        l.data,
+                        (r, u) => (
+                          e.openBlock(),
+                          e.createElementBlock(
+                            "tr",
+                            {
+                              class: "tr",
+                              key: u,
+                              style: e.normalizeStyle(
+                                u % 2 != 0 && n.stript
+                                  ? { "background-color": "#f5f7fa" }
+                                  : { "background-color": "#fff" },
+                              ),
+                            },
+                            [
+                              (e.openBlock(!0),
+                              e.createElementBlock(
+                                e.Fragment,
+                                null,
+                                e.renderList(
+                                  t.value,
+                                  (g, p) => (
+                                    e.openBlock(),
+                                    e.createElementBlock(
+                                      "td",
+                                      { key: p },
+                                      e.toDisplayString(r[g]),
+                                      1,
+                                    )
+                                  ),
+                                ),
+                                128,
+                              )),
+                            ],
+                            4,
+                          )
+                        ),
+                      ),
+                      128,
+                    )),
+                  ]),
+                ],
+                512,
+              )
+            )
+          );
+        },
+      },
+    ),
+    [["__scopeId", "data-v-4b6072d9"]],
+  );
+  $.install = (l) => {
+    l.component($.name, $);
+  };
+  const O = { class: "blzh-input" },
+    j = ["type", "placeholder", "disabled", "name", "value"],
+    q = _(
+      Object.assign(
+        { name: "blzh-input" },
+        {
+          props: {
+            type: { type: String },
+            placeholder: { type: String },
+            disabled: { type: Boolean, default: !1 },
+            name: { type: String, default: "" },
+            modelValue: { type: String, default: "" },
+          },
+          emits: ["update:modelValue"],
+          setup(l, { emit: n }) {
+            const t = l,
+              o = n,
+              a = (s) => {
+                o("update:modelValue", s.target.value);
+              };
+            return (s, r) => (
+              e.openBlock(),
+              e.createElementBlock("div", O, [
+                e.createElementVNode(
+                  "input",
+                  {
+                    class: e.normalizeClass([
+                      "blzh-input-inner",
+                      [{ "is-disabled": t.disabled }],
+                    ]),
+                    type: t.type,
+                    placeholder: t.placeholder,
+                    disabled: t.disabled,
+                    name: l.name,
+                    value: t.modelValue,
+                    onInput: a,
+                  },
+                  null,
+                  42,
+                  j,
+                ),
+              ])
+            );
+          },
+        },
+      ),
+      [["__scopeId", "data-v-a36cabac"]],
+    );
+  q.install = (l) => {
+    l.component(q.name, q);
+  };
+  const L = { class: "blzh-alert__content" },
+    A = _(
+      Object.assign(
+        { name: "blzh-alert" },
+        {
+          props: {
+            type: { type: String, default: "info" },
+            size: {
+              type: String,
+              default: "medium",
+              validator: (l) => ["small", "medium", "large"].includes(l),
+            },
+            message: { type: String, required: !0 },
+            duration: { type: Number, default: 3e3 },
+          },
+          emits: ["close"],
+          setup(l, { emit: n }) {
+            const t = l,
+              o = n,
+              a = e.ref(!0);
+            e.onMounted(() => {
+              t.duration > 0 &&
+                setTimeout(() => {
+                  s();
+                }, t.duration);
+            });
+            const s = () => {
+              ((a.value = !1), o("close"));
+            };
+            return (r, u) => (
+              e.openBlock(),
+              e.createBlock(
+                e.Transition,
+                { name: "el-fade-in-linear" },
+                {
+                  default: e.withCtx(() => [
+                    a.value
+                      ? (e.openBlock(),
+                        e.createElementBlock(
+                          "div",
+                          {
+                            key: 0,
+                            class: e.normalizeClass([
+                              "blzh-alert",
+                              [`blzh-alert--${t.type}`, `blzh-alert-${t.size}`],
+                            ]),
+                          },
+                          [
+                            e.createElementVNode(
+                              "div",
+                              L,
+                              e.toDisplayString(t.message),
+                              1,
+                            ),
+                          ],
+                          2,
+                        ))
+                      : e.createCommentVNode("", !0),
+                  ]),
+                  _: 1,
+                },
+              )
+            );
+          },
+        },
+      ),
+      [["__scopeId", "data-v-8b8dccef"]],
+    ),
+    D = (l) => {
+      const n = document.createElement("div"),
+        t = e.createVNode(A, l);
+      return (
+        e.render(t, n),
+        document.body.appendChild(n.firstElementChild),
+        {
+          close: () => {
+            (e.render(null, n), document.body.removeChild(n.firstElementChild));
+          },
+        }
+      );
+    },
+    F = { class: "blzh-checkbox-label" },
+    V = _(
+      Object.assign(
+        { name: "blzh-checkbox" },
+        {
+          props: {
+            modelValue: { type: Boolean, default: !1 },
+            name: { type: String, default: "" },
+            label: { type: String, default: "" },
+            value: { type: String, default: "" },
+            disabled: { type: Boolean, default: !1 },
+          },
+          emits: ["update:modelValue"],
+          setup(l, { emit: n }) {
+            const t = l;
+            let o = e.inject("checkbox-group"),
+              a = e.inject("checkbox-group-handleClick");
+            const s = e.ref(!1);
+            (console.log(o),
+              (() => {
+                if (o != null)
+                  for (let p = 0; p < o.length; p++)
+                    (console.log(t.value),
+                      o[p] === t.value &&
+                        ((s.value = !0), console.log(s.value)));
+              })());
+            const u = n,
+              g = () => {
+                if (o != null) {
+                  if (t.disabled == !0) return;
+                  (o.includes(t.value)
+                    ? (o.splice(o.indexOf(t.value), 1), (s.value = !1))
+                    : (o.push(t.value), (s.value = !0)),
+                    a(o));
+                } else u("update:modelValue", !t.modelValue);
+              };
+            return (p, h) => (
+              e.openBlock(),
+              e.createElementBlock(
+                "label",
+                {
+                  class: e.normalizeClass([
+                    "blzh-checkbox",
+                    [
+                      {
+                        "is-checked":
+                          t.modelValue == !1 ? s.value : t.modelValue,
+                      },
+                      { "is-disabled": t.disabled },
+                    ],
+                  ]),
+                },
+                [
+                  e.createElementVNode(
+                    "span",
+                    { class: "blzh-checkbox-input" },
+                    [
+                      h[0] ||
+                        (h[0] = e.createElementVNode(
+                          "span",
+                          { class: "blzh-checkbox-inner" },
+                          null,
+                          -1,
+                        )),
+                      e.createElementVNode("input", {
+                        type: "checkbox",
+                        class: "blzh-checkbox-original",
+                        onClick: g,
+                      }),
+                    ],
+                  ),
+                  e.createElementVNode("span", F, [
+                    e.renderSlot(p.$slots, "default", {}, void 0, !0),
+                    p.$slots.default
+                      ? e.createCommentVNode("", !0)
+                      : (e.openBlock(),
+                        e.createElementBlock(
+                          e.Fragment,
+                          { key: 0 },
+                          [e.createTextVNode(e.toDisplayString(l.label), 1)],
+                          64,
+                        )),
+                  ]),
+                ],
+                2,
+              )
+            );
+          },
+        },
+      ),
+      [["__scopeId", "data-v-71965916"]],
+    );
+  V.install = (l) => {
+    l.component(V.name, V);
+  };
+  const H = { class: "blzh-select" },
+    P = ["disabled", "value"],
+    G = { class: "blzh-position-box" },
+    E = _(
+      Object.assign(
+        { name: "blzh-select" },
+        {
+          props: {
+            options: { type: Array, default: () => [] },
+            modelValue: { type: String, default: "" },
+            disabled: { type: Boolean, default: !1 },
+          },
+          emits: ["update:modelValue"],
+          setup(l, { emit: n }) {
+            const t = e.ref(!1),
+              o = {
+                beforeMount(c) {
+                  document.addEventListener("click", (m) => {
+                    c.contains(m.target)
+                      ? ((t.value = !0), (u.value = !0))
+                      : ((t.value = !1), (u.value = !1), (r.value = !1));
+                  });
+                },
+              },
+              a = l,
+              s = e.ref("Select"),
+              r = e.ref(!0),
+              u = e.ref(!1),
+              g = n,
+              p = (c, m) => {
+                (g("update:modelValue", c),
+                  a.disabled != !0 &&
+                    ((s.value = m || c || ""), (r.value = !1)));
+              },
+              h = e.ref(a.modelValue);
+            return (
+              e.watch(
+                () => a.modelValue,
+                () => {
+                  h.value = a.modelValue;
+                },
+              ),
+              e.provide("selectValue", h),
+              e.provide("changeSelectValue", p),
+              (c, m) =>
+                e.withDirectives(
+                  (e.openBlock(),
+                  e.createElementBlock("div", H, [
+                    e.createElementVNode(
+                      "input",
+                      {
+                        type: "text",
+                        disabled: a.disabled,
+                        value: s.value,
+                        readonly: "",
+                        style: e.normalizeStyle({
+                          color: r.value == !1 ? "black" : "silver",
+                        }),
+                        class: e.normalizeClass([{ border: u.value }]),
+                      },
+                      null,
+                      14,
+                      P,
+                    ),
+                    e.createVNode(
+                      e.Transition,
+                      { name: "slide-fade" },
+                      {
+                        default: e.withCtx(() => [
+                          e.withDirectives(
+                            e.createElementVNode(
+                              "div",
+                              G,
+                              [
+                                e.renderSlot(
+                                  c.$slots,
+                                  "default",
+                                  {},
+                                  void 0,
+                                  !0,
+                                ),
+                              ],
+                              512,
+                            ),
+                            [[e.vShow, t.value]],
+                          ),
+                        ]),
+                        _: 3,
+                      },
+                    ),
+                  ])),
+                  [[o]],
+                )
+            );
+          },
+        },
+      ),
+      [["__scopeId", "data-v-686c536f"]],
+    );
+  E.install = (l) => {
+    l.component(E.name, E);
+  };
+  const C = _(
+    Object.assign(
+      { name: "blzh-option" },
+      {
+        props: {
+          label: { type: String || Number, default: "" },
+          value: { type: String || Number, default: "" },
+          customKey: { type: String || Number, default: "" },
+        },
+        setup(l) {
+          const n = l,
+            t = e.inject("changeSelectValue"),
+            o = e.inject("selectValue"),
+            a = () => {
+              t(n.value, n.label);
+            };
+          return (
+            e.onMounted(() => {
+              n.value == o.value && t(n.value, n.label);
+            }),
+            (s, r) => (
+              e.openBlock(),
+              e.createElementBlock(
+                "div",
+                {
+                  class: e.normalizeClass([
+                    "blzh-option",
+                    [{ "is-selected": e.unref(o) == n.value }],
+                  ]),
+                  key: n.customKey,
+                  onClick: a,
+                },
+                e.toDisplayString(n.label || n.value || ""),
+                3,
+              )
+            )
+          );
+        },
+      },
+    ),
+    [["__scopeId", "data-v-d1d9ed31"]],
+  );
+  C.install = (l) => {
+    l.component(C.name, C);
+  };
+  const z = _(
+    Object.assign(
+      { name: "blzh-backTop" },
+      {
+        props: {
+          target: { type: String, default: "" },
+          visibilityHeight: { type: Number, default: 200 },
+          right: { type: String, default: "40px" },
+          bottom: { type: String, default: "40px" },
+        },
+        emits: ["click"],
+        setup(l, { emit: n }) {
+          const t = l,
+            o = n,
+            a = e.ref(!1);
+          let s = null,
+            r = null;
+          const u = () => {
+              if (
+                ((s = t.target ? document.querySelector(t.target) : window), !s)
+              )
+                throw new Error(`Target element ${t.target} not found.`);
+            },
+            g = () =>
+              s === window
+                ? Math.max(
+                    window.pageYOffset,
+                    document.documentElement.scrollTop,
+                    document.body.scrollTop,
+                  )
+                : s.scrollTop,
+            p = (f) => {
+              s === window ? window.scrollTo(0, f) : (s.scrollTop = f);
+            },
+            h = () => {
+              const f = g();
+              a.value = f >= t.visibilityHeight;
+            },
+            c = () => {
+              s && ((r = k(h, 100)), s.addEventListener("scroll", r), h());
+            },
+            m = () => {
+              s && r && s.removeEventListener("scroll", r);
+            },
+            d = () => {
+              const f = g(),
+                y = Date.now(),
+                S = 500,
+                x = () => {
+                  const T = Date.now(),
+                    I = Math.min(T - y, S),
+                    Z = I / S,
+                    ie = Z < 0.5 ? 2 * Z * Z : 1 - Math.pow(-2 * Z + 2, 2) / 2;
+                  (p(f - f * ie), I < S ? requestAnimationFrame(x) : p(0));
+                };
+              requestAnimationFrame(x);
+            },
+            b = () => {
+              (d(), o("click"));
+            },
+            k = (f, y) => {
+              let S = 0;
+              return function (...x) {
+                const T = Date.now();
+                T - S >= y && (f.apply(this, x), (S = T));
+              };
+            };
+          return (
+            e.onMounted(() => {
+              (u(), c());
+            }),
+            e.onBeforeUnmount(() => {
+              m();
+            }),
+            (f, y) => (
+              e.openBlock(),
+              e.createBlock(
+                e.Transition,
+                { name: "fade" },
+                {
+                  default: e.withCtx(() => [
+                    e.withDirectives(
+                      e.createElementVNode(
+                        "div",
+                        {
+                          class: "blzh-backtop",
+                          onClick: b,
+                          style: e.normalizeStyle({
+                            right: t.right,
+                            bottom: t.bottom,
+                          }),
+                        },
+                        [
+                          e.renderSlot(
+                            f.$slots,
+                            "default",
+                            {},
+                            () => [
+                              y[0] ||
+                                (y[0] = e.createElementVNode(
+                                  "div",
+                                  { class: "blzh-backtop__content" },
+                                  [
+                                    e.createElementVNode(
+                                      "i",
+                                      { class: "blzh-icon-caret-top" },
+                                      "Top",
+                                    ),
+                                  ],
+                                  -1,
+                                )),
+                            ],
+                            !0,
+                          ),
+                        ],
+                        4,
+                      ),
+                      [[e.vShow, a.value]],
+                    ),
+                  ]),
+                  _: 3,
+                },
+              )
+            )
+          );
+        },
+      },
+    ),
+    [["__scopeId", "data-v-e11536cb"]],
+  );
+  z.install = (l) => {
+    l.component(z.name, z);
+  };
+  const K = { class: "blzh-header" },
+    R = { class: "left" },
+    U = ["src"],
+    Y = { class: "system-name" },
+    J = { class: "right" },
+    Q = ["src"],
+    W = { class: "username" },
+    N = _(
+      Object.assign(
+        { name: "blzh-header" },
+        {
+          props: {
+            logo: { type: String, required: !0 },
+            systemName: { type: String, required: !0 },
+            avatar: { type: String, required: !0 },
+            username: { type: String, required: !0 },
+          },
+          emits: ["logout"],
+          setup(l, { emit: n }) {
+            const t = l,
+              o = n,
+              a = () => {
+                o("logout");
+              };
+            return (s, r) => (
+              e.openBlock(),
+              e.createElementBlock("header", K, [
+                e.createElementVNode("div", R, [
+                  e.createElementVNode(
+                    "img",
+                    { src: l.logo, alt: "Logo", class: "logo" },
+                    null,
+                    8,
+                    U,
+                  ),
+                  e.createElementVNode(
+                    "span",
+                    Y,
+                    e.toDisplayString(t.systemName),
+                    1,
+                  ),
+                ]),
+                e.createElementVNode("div", J, [
+                  e.createElementVNode(
+                    "img",
+                    { src: l.avatar, alt: "Avatar", class: "avatar" },
+                    null,
+                    8,
+                    Q,
+                  ),
+                  e.createElementVNode(
+                    "span",
+                    W,
+                    e.toDisplayString(t.username),
+                    1,
+                  ),
+                  e.createElementVNode(
+                    "button",
+                    { class: "logout-button", onClick: a },
+                    "退出登录",
+                  ),
+                ]),
+              ])
+            );
+          },
+        },
+      ),
+      [["__scopeId", "data-v-39af9827"]],
+    );
+  N.install = (l) => {
+    l.component(N.name, N);
+  };
+  const X = { class: "blzh-card" },
+    v = { class: "blzh-card-header" },
+    ee = { class: "blzh-card-body" },
+    w = _(
+      Object.assign(
+        { name: "blzh-card" },
+        {
+          props: {
+            title: { type: String, default: "信息卡片" },
+            info: {
+              type: Array,
+              default: () => [
+                { label: "姓名", value: "竹秋拾" },
+                { label: "身份证号", value: "512131452013141314" },
+                { label: "年龄", value: "20" },
+                { label: "性别", value: "男" },
+              ],
+            },
+          },
+          setup(l) {
+            return (n, t) => (
+              e.openBlock(),
+              e.createElementBlock("div", X, [
+                e.createElementVNode("div", v, [
+                  e.createElementVNode(
+                    "h3",
+                    null,
+                    e.toDisplayString(l.title),
+                    1,
+                  ),
+                ]),
+                e.createElementVNode("div", ee, [
+                  (e.openBlock(!0),
+                  e.createElementBlock(
+                    e.Fragment,
+                    null,
+                    e.renderList(
+                      l.info,
+                      (o, a) => (
+                        e.openBlock(),
+                        e.createElementBlock("p", { key: a }, [
+                          e.createElementVNode(
+                            "strong",
+                            null,
+                            e.toDisplayString(o.label) + "：",
+                            1,
+                          ),
+                          e.createTextVNode(e.toDisplayString(o.value), 1),
+                        ])
+                      ),
+                    ),
+                    128,
+                  )),
+                ]),
+              ])
+            );
+          },
+        },
+      ),
+      [["__scopeId", "data-v-eec35612"]],
+    );
+  w.install = (l) => {
+    l.component(w.name, w);
+  };
+  const te = { class: "menu-list" },
+    le = ["onMouseenter", "onMouseleave"],
+    ne = ["onClick"],
+    oe = { class: "sub-menu" },
+    ae = ["href", "onClick"],
+    se = ["href", "onClick"],
+    M = _(
+      Object.assign(
+        { name: "blzh-menu" },
+        {
+          props: {
+            menuList: { type: Array, default: () => [] },
+            align: {
+              type: String,
+              default: "left",
+              validator: (l) => ["left", "right"].includes(l),
+            },
+            width: { type: String, default: "100%" },
+            height: { type: String, default: "70px" },
+            activeBackgroundColor: { type: String, default: "#007bff" },
+            activeTextColor: { type: String, default: "#fff" },
+            menuBackgroundColor: { type: String, default: "#f8f9fa" },
+          },
+          emits: ["route-change"],
+          setup(l, { emit: n }) {
+            const t = l,
+              o = e.reactive({
+                items: t.menuList.map((c) => ({ ...c, showSubMenu: !1 })),
+              }),
+              a = e.ref(""),
+              s = n;
+            e.onMounted(() => {
+              const c =
+                localStorage.getItem("selectedMenu") || t.menuList[0].text;
+              c && (a.value = c);
+            });
+            const r = (c, m = null, d = null) => {
+                ((a.value = c),
+                  m
+                    ? localStorage.setItem("parentMenuText", m)
+                    : localStorage.removeItem("parentMenuText"),
+                  localStorage.setItem("selectedMenu", c),
+                  d && s("route-change", d));
+              },
+              u = e.ref("");
+            e.onMounted(() => {
+              const c = localStorage.getItem("parentMenuText");
+              c && (u.value = c);
+            });
+            const g = (c, m) => {
+                o.items[c].showSubMenu = m;
+              },
+              p = (c, m) => {
+                (r(c.text, null, c.link),
+                  c.subMenu &&
+                    (o.items[m].showSubMenu = !o.items[m].showSubMenu));
+              },
+              h = (c) => a.value === c.text || u.value === c.text;
+            return (
+              e.provide("currentMenuValue", a),
+              e.provide("changeMenuValue", r),
+              (c, m) => (
+                e.openBlock(),
+                e.createElementBlock(
+                  "div",
+                  {
+                    class: e.normalizeClass(["blzh-menu", `align-${t.align}`]),
+                    style: e.normalizeStyle({
+                      backgroundColor: t.menuBackgroundColor,
+                      width: t.width,
+                      height: t.height,
+                    }),
+                  },
+                  [
+                    e.createElementVNode("ul", te, [
+                      (e.openBlock(!0),
+                      e.createElementBlock(
+                        e.Fragment,
+                        null,
+                        e.renderList(
+                          o.items,
+                          (d, b) => (
+                            e.openBlock(),
+                            e.createElementBlock(
+                              "li",
+                              { key: b, class: "menu-item" },
+                              [
+                                d.subMenu
+                                  ? (e.openBlock(),
+                                    e.createElementBlock(
+                                      "div",
+                                      {
+                                        key: 0,
+                                        class: "menu-item-wrapper",
+                                        onMouseenter: (k) => g(b, !0),
+                                        onMouseleave: (k) => g(b, !1),
+                                      },
+                                      [
+                                        e.createElementVNode(
+                                          "div",
+                                          {
+                                            class: e.normalizeClass([
+                                              "menu-item-content",
+                                              { "is-selected": h(d) },
+                                            ]),
+                                            onClick: (k) => p(d, b),
+                                            style: e.normalizeStyle(
+                                              h(d)
+                                                ? {
+                                                    color: t.activeTextColor,
+                                                    backgroundColor:
+                                                      t.activeBackgroundColor,
+                                                  }
+                                                : {},
+                                            ),
+                                          },
+                                          [
+                                            e.createElementVNode(
+                                              "span",
+                                              null,
+                                              e.toDisplayString(d.text),
+                                              1,
+                                            ),
+                                            m[0] ||
+                                              (m[0] = e.createElementVNode(
+                                                "span",
+                                                { class: "arrow-down" },
+                                                "▼",
+                                                -1,
+                                              )),
+                                          ],
+                                          14,
+                                          ne,
+                                        ),
+                                        e.withDirectives(
+                                          e.createElementVNode(
+                                            "ul",
+                                            oe,
+                                            [
+                                              (e.openBlock(!0),
+                                              e.createElementBlock(
+                                                e.Fragment,
+                                                null,
+                                                e.renderList(
+                                                  d.subMenu,
+                                                  (k, f) => (
+                                                    e.openBlock(),
+                                                    e.createElementBlock(
+                                                      "li",
+                                                      {
+                                                        key: f,
+                                                        class: "sub-menu-item",
+                                                      },
+                                                      [
+                                                        e.createElementVNode(
+                                                          "a",
+                                                          {
+                                                            href: k.link,
+                                                            onClick: (y) =>
+                                                              r(k.text, d.text),
+                                                            class:
+                                                              e.normalizeClass({
+                                                                "is-selected-sub":
+                                                                  a.value ===
+                                                                  k.text,
+                                                              }),
+                                                          },
+                                                          e.toDisplayString(
+                                                            k.text,
+                                                          ),
+                                                          11,
+                                                          ae,
+                                                        ),
+                                                      ],
+                                                    )
+                                                  ),
+                                                ),
+                                                128,
+                                              )),
+                                            ],
+                                            512,
+                                          ),
+                                          [[e.vShow, d.showSubMenu]],
+                                        ),
+                                      ],
+                                      40,
+                                      le,
+                                    ))
+                                  : (e.openBlock(),
+                                    e.createElementBlock(
+                                      "a",
+                                      {
+                                        key: 1,
+                                        href: d.link,
+                                        onClick: (k) => r(d.text),
+                                        class: e.normalizeClass({
+                                          "is-selected": a.value === d.text,
+                                        }),
+                                        style: e.normalizeStyle(
+                                          a.value === d.text
+                                            ? {
+                                                color: t.activeTextColor,
+                                                backgroundColor:
+                                                  t.activeBackgroundColor,
+                                              }
+                                            : {},
+                                        ),
+                                      },
+                                      e.toDisplayString(d.text),
+                                      15,
+                                      se,
+                                    )),
+                              ],
+                            )
+                          ),
+                        ),
+                        128,
+                      )),
+                    ]),
+                  ],
+                  6,
+                )
+              )
+            );
+          },
+        },
+      ),
+      [["__scopeId", "data-v-18ebdcb4"]],
+    );
+  M.install = (l) => {
+    l.component(M.name, M);
+  };
+  const ce = [B, $, q, V, E, C, z, N, w, M],
+    re = {
+      install: (l) => {
+        (ce.forEach((n) => l.use(n)),
+          (l.config.globalProperties.$alert = D),
+          l.provide("blzhAlert", D));
+      },
+    };
+  ((i.blzhAlert = D),
+    (i.blzhBackTop = z),
+    (i.blzhButton = B),
+    (i.blzhCard = w),
+    (i.blzhCheckbox = V),
+    (i.blzhHeader = N),
+    (i.blzhInput = q),
+    (i.blzhMenu = M),
+    (i.blzhSelect = E),
+    (i.blzhSelectOption = C),
+    (i.blzhTable = $),
+    (i.default = re),
+    Object.defineProperties(i, {
+      __esModule: { value: !0 },
+      [Symbol.toStringTag]: { value: "Module" },
+    }));
+});
